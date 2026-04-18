@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apostilas ENEM — Método PRV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0A0E14;
+      --navy:    #0F2035;
+      --gold:    #C9922A;
+      --gold-lt: #E8B84B;
+      --cream:   #F5F0E8;
+      --white:   #FFFFFF;
+      --gray:    #6B7280;
+      --light:   #F9F7F3;
+      --border:  #E2D9C8;
+      --green:   #166534;
+      --green-lt:#22C55E;
+      --ff-head: 'Playfair Display', Georgia, serif;
+      --ff-body: 'DM Sans', sans-serif;
+      --ff-mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--light); color: var(--ink); overflow-x: hidden; }
+
+    /* NOISE */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(10,14,20,0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,146,42,0.15);
+    }
+    .nav-logo { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 900; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back { font-size: 0.82rem; color: rgba(255,255,255,0.45); text-decoration: none; letter-spacing: 0.04em; transition: color .2s; }
+    .nav-back:hover { color: var(--gold-lt); }
+    .nav-cta-sm {
+      background: var(--gold); color: var(--ink); padding: 0.55rem 1.4rem;
+      font-size: 0.82rem; font-weight: 700; text-decoration: none; letter-spacing: 0.04em;
+      transition: background .2s;
+    }
+    .nav-cta-sm:hover { background: var(--gold-lt); }
+
+    /* ── HERO SALES ── */
+    .hero {
+      background: var(--ink);
+      padding: 9rem 4rem 5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-glow {
+      position: absolute; top: -30%; right: -5%;
+      width: 50vw; height: 50vw; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,146,42,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(201,146,42,.3); padding: .35rem .9rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: blink 2s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+      font-weight: 900; line-height: 1.08;
+      color: var(--white); letter-spacing: -.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,.52); margin-bottom: 2.25rem; max-width: 520px;
+    }
+
+    .hero-proof {
+      display: flex; gap: 2rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .proof-item { display: flex; align-items: center; gap: .5rem; }
+    .proof-icon { color: var(--green-lt); font-size: 1rem; }
+    .proof-text { font-size: .83rem; color: rgba(255,255,255,.5); }
+
+    /* ── PRICING CARD (hero right) ── */
+    .pricing-card {
+      background: var(--white);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .pricing-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--gold);
+    }
+
+    .pricing-badge {
+      display: inline-block;
+      background: #FEF3C7; color: #92400E;
+      font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .3rem .75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-title {
+      font-family: var(--ff-head); font-size: 1.3rem; font-weight: 700;
+      color: var(--ink); margin-bottom: .5rem;
+    }
+    .pricing-subtitle { font-size: .85rem; color: var(--gray); margin-bottom: 1.5rem; }
+
+    .pricing-options { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.75rem; }
+
+    .pricing-opt {
+      border: 2px solid var(--border); padding: 1rem 1.25rem;
+      cursor: pointer; transition: border-color .2s, background .2s;
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative;
+    }
+    .pricing-opt.selected { border-color: var(--gold); background: #FFF8EC; }
+    .pricing-opt-label { font-size: .88rem; font-weight: 500; color: var(--ink); }
+    .pricing-opt-price { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700; color: var(--gold); }
+    .pricing-opt-best {
+      position: absolute; top: -.6rem; right: 1rem;
+      background: var(--gold); color: var(--ink);
+      font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .2rem .6rem;
+    }
+
+    .btn-buy {
+      width: 100%; background: var(--gold); color: var(--ink);
+      font-family: var(--ff-body); font-size: 1rem; font-weight: 700;
+      letter-spacing: .04em; padding: 1.1rem; border: none; cursor: pointer;
+      transition: background .2s, transform .15s; margin-bottom: 1rem;
+    }
+    .btn-buy:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .pricing-guarantee {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .78rem; color: var(--gray); text-align: center; justify-content: center;
+    }
+    .pricing-guarantee span:first-child { font-size: 1.1rem; }
+
+    /* ── SECTION SHARED ── */
+    .section-eyebrow {
+      font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .85rem;
+    }
+    .section-title {
+      font-family: var(--ff-head); font-size: clamp(1.9rem, 3vw, 2.9rem);
+      font-weight: 900; line-height: 1.15; letter-spacing: -.02em;
+      color: var(--ink); margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      font-size: .97rem; font-weight: 300; line-height: 1.8;
+      color: var(--gray); max-width: 580px;
+    }
+
+    /* ── WHAT YOU GET ── */
+    .what {
+      padding: 6rem 4rem;
+      background: var(--cream);
+    }
+    .what-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 2px; background: var(--border); margin-top: 3.5rem;
+    }
+    .apostila-card {
+      background: var(--white); padding: 2rem 1.5rem;
+      text-align: center; position: relative;
+      transition: background .25s, transform .25s;
+    }
+    .apostila-card:hover { background: var(--ink); transform: translateY(-4px); z-index: 1; }
+    .apostila-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .apostila-name {
+      font-family: var(--ff-head); font-size: 1rem; font-weight: 700;
+      color: var(--ink); margin-bottom: .6rem; line-height: 1.25;
+      transition: color .25s;
+    }
+    .apostila-card:hover .apostila-name { color: var(--gold); }
+    .apostila-desc {
+      font-size: .8rem; line-height: 1.65; color: var(--gray); transition: color .25s;
+    }
+    .apostila-card:hover .apostila-desc { color: rgba(255,255,255,.5); }
+    .apostila-tag {
+      display: inline-block; margin-top: 1rem;
+      font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .1em;
+      text-transform: uppercase; border: 1px solid var(--border);
+      padding: .2rem .6rem; color: var(--gray); transition: border-color .25s, color .25s;
+    }
+    .apostila-card:hover .apostila-tag { border-color: rgba(201,146,42,.4); color: var(--gold); }
+
+    /* ── INSIDE APOSTILA ── */
+    .inside {
+      padding: 6rem 4rem;
+      background: var(--light);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+
+    .inside-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); margin-top: 2.5rem; }
+    .inside-item {
+      background: var(--white); padding: 1.35rem 1.5rem;
+      display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+      transition: background .2s;
+    }
+    .inside-item:hover { background: #FFFBF3; }
+    .inside-num {
+      font-family: var(--ff-mono); font-size: .72rem; color: var(--gold);
+      letter-spacing: .08em; padding-top: .05rem;
+    }
+    .inside-text { font-size: .9rem; line-height: 1.65; color: var(--ink); }
+    .inside-text strong { font-weight: 600; display: block; margin-bottom: .2rem; }
+    .inside-text span { color: var(--gray); font-size: .83rem; }
+
+    .inside-visual {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .book-stack {
+      position: relative; width: 280px;
+    }
+    .book {
+      width: 100%; padding: 2rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      position: relative;
+    }
+    .book-spine {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 12px;
+    }
+    .book-title {
+      font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700;
+      color: var(--white); padding-left: .75rem;
+    }
+    .book-sub { font-size: .75rem; color: rgba(255,255,255,.55); padding-left: .75rem; font-family: var(--ff-mono); }
+    .book-tag {
+      align-self: flex-start; margin-left: .75rem; margin-top: .5rem;
+      background: rgba(255,255,255,.12); color: rgba(255,255,255,.7);
+      font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .1em;
+      text-transform: uppercase; padding: .2rem .6rem;
+    }
+
+    .books-grid { display: flex; flex-direction: column; gap: 4px; }
+    .book-row { display: grid; gap: 4px; }
+    .book-row.row-2 { grid-template-columns: 1fr 1fr; }
+    .book-row.row-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+    .book-mini {
+      padding: 1.25rem 1rem;
+      position: relative;
+      min-height: 90px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .book-mini::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+    }
+    .bm-title { font-family: var(--ff-head); font-size: .78rem; font-weight: 700; color: var(--white); padding-left: .5rem; }
+    .bm-sub { font-size: .6rem; color: rgba(255,255,255,.5); padding-left: .5rem; font-family: var(--ff-mono); margin-top: .2rem; }
+
+    /* ── FOR WHOM ── */
+    .forwhom {
+      padding: 6rem 4rem;
+      background: var(--navy);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .forwhom .section-title { color: var(--white); }
+    .forwhom .section-sub { color: rgba(255,255,255,.45); }
+
+    .forwhom-lists { display: flex; flex-direction: column; gap: 2.5rem; }
+    .fw-group-title {
+      font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .fw-yes .fw-group-title { color: var(--green-lt); }
+    .fw-no .fw-group-title { color: #F87171; }
+
+    .fw-list { display: flex; flex-direction: column; gap: .6rem; }
+    .fw-item { display: flex; gap: .75rem; align-items: flex-start; font-size: .88rem; line-height: 1.6; }
+    .fw-yes .fw-item { color: rgba(255,255,255,.75); }
+    .fw-no .fw-item { color: rgba(255,255,255,.4); }
+    .fw-icon { flex-shrink: 0; font-size: .9rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 6rem 4rem;
+      background: var(--cream);
+    }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: var(--border); margin-top: 3.5rem;
+    }
+    .testi-card { background: var(--white); padding: 2rem; }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testi-text {
+      font-size: .9rem; line-height: 1.75; color: var(--ink);
+      font-style: italic; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: .75rem; }
+    .testi-avatar {
+      width: 38px; height: 38px;
+      background: var(--navy); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-head); font-size: .9rem; font-weight: 700; color: var(--gold);
+    }
+    .testi-name { font-size: .85rem; font-weight: 600; color: var(--ink); }
+    .testi-role { font-size: .75rem; color: var(--gray); }
+
+    /* ── FAQ ── */
+    .faq {
+      padding: 6rem 4rem;
+      background: var(--light);
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start;
+    }
+    .faq .section-sub { margin-top: 1rem; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 2px; background: var(--border); }
+    .faq-item { background: var(--white); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      padding: 1.35rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--ff-body); font-size: .92rem; font-weight: 600;
+      color: var(--ink); text-align: left; gap: 1rem;
+    }
+    .faq-arrow { font-size: 1rem; transition: transform .3s; flex-shrink: 0; color: var(--gold); }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .35s ease;
+      font-size: .88rem; line-height: 1.75; color: var(--gray);
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.35rem; }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      background: var(--ink); padding: 6rem 4rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: 'PRV';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: var(--ff-head); font-size: 20rem; font-weight: 900;
+      color: rgba(201,146,42,.03); pointer-events: none; white-space: nowrap;
+      letter-spacing: -.05em;
+    }
+    .bottom-cta h2 {
+      font-family: var(--ff-head); font-size: clamp(2rem,4vw,3.5rem);
+      font-weight: 900; color: var(--white); line-height: 1.1;
+      letter-spacing: -.03em; margin-bottom: 1.25rem; position: relative;
+    }
+    .bottom-cta h2 em { font-style: italic; color: var(--gold); }
+    .bottom-cta p { font-size: 1rem; color: rgba(255,255,255,.45); margin-bottom: 2.5rem; position: relative; }
+    .bottom-cta .btn-buy { width: auto; display: inline-block; padding: 1.15rem 3rem; font-size: 1rem; position: relative; }
+
+    /* FOOTER */
+    .footer-mini {
+      background: var(--navy); padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(201,146,42,.12);
+    }
+    .footer-mini p { font-size: .78rem; color: rgba(255,255,255,.25); }
+    .footer-mini a { font-size: .78rem; color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-mini a:hover { color: var(--gold); }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+      .what { padding: 4rem 1.5rem; }
+      .what-grid { grid-template-columns: repeat(2, 1fr); }
+      .inside { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+      .inside-visual { display: none; }
+      .forwhom { grid-template-columns: 1fr; padding: 4rem 1.5rem; }
+      .testimonials { padding: 4rem 1.5rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .faq { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2.5rem; }
+      .bottom-cta { padding: 4rem 1.5rem; }
+      .footer-mini { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">PR<span>V</span></a>
+    <a href="index.html" class="nav-back">← Voltar ao site</a>
+    <a href="#comprar" class="nav-cta-sm">Comprar agora</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div>
+      <div class="hero-eyebrow">Apostilas ENEM — Método PRV</div>
+      <h1>Todas as questões<br/>do ENEM.<br/><em>Lógica de corretor.</em></h1>
+      <p class="hero-desc">
+        5 apostilas temáticas com todas as questões do ENEM organizadas, comentadas
+        e analisadas segundo o Método PRV — para você estudar sabendo o que o avaliador quer ver.
+      </p>
+      <div class="hero-proof">
+        <div class="proof-item"><span class="proof-icon">✓</span><span class="proof-text">Acesso permanente em PDF</span></div>
+        <div class="proof-item"><span class="proof-icon">✓</span><span class="proof-text">5 áreas do ENEM cobertas</span></div>
+        <div class="proof-item"><span class="proof-icon">✓</span><span class="proof-text">Gabarito comentado por competência</span></div>
+        <div class="proof-item"><span class="proof-icon">✓</span><span class="proof-text">Entrega imediata por e-mail</span></div>
+      </div>
+    </div>
+
+    <!-- Pricing card -->
+    <div class="pricing-card" id="comprar">
+      <div class="pricing-badge">⚡ Preço de lançamento</div>
+      <div class="pricing-title">Escolha seu pacote</div>
+      <div class="pricing-subtitle">Selecione uma opção para continuar</div>
+
+      <div class="pricing-options">
+        <div class="pricing-opt" onclick="selectOpt(this, 'kit-completo')">
+          <div class="pricing-opt-best">Mais popular</div>
+          <div class="pricing-opt-label">Kit Completo — 5 apostilas</div>
+          <div class="pricing-opt-price">R$ 97</div>
+        </div>
+        <div class="pricing-opt" onclick="selectOpt(this, 'kit-3')">
+          <div class="pricing-opt-label">Kit 3 apostilas (sua escolha)</div>
+          <div class="pricing-opt-price">R$ 67</div>
+        </div>
+        <div class="pricing-opt" onclick="selectOpt(this, 'individual')">
+          <div class="pricing-opt-label">Apostila individual</div>
+          <div class="pricing-opt-price">R$ 29</div>
+        </div>
+      </div>
+
+      <button class="btn-buy" onclick="handleBuy()">Quero as apostilas →</button>
+
+      <div class="pricing-guarantee">
+        <span>🛡️</span>
+        <span>Garantia de 7 dias — se não gostar, devolvemos 100%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE VOCÊ RECEBE -->
+  <section class="what">
+    <div class="fade-up">
+      <p class="section-eyebrow">// O que você recebe</p>
+      <h2 class="section-title">5 apostilas. Uma por área.<br/>Método único em todas.</h2>
+      <p class="section-sub">
+        Cada apostila segue a mesma lógica do Método PRV: questões organizadas por tema,
+        gabarito com análise técnica e comentário orientado às competências avaliadas.
+      </p>
+    </div>
+
+    <div class="what-grid fade-up">
+      <div class="apostila-card">
+        <span class="apostila-icon">📘</span>
+        <div class="apostila-name">Linguagens e Códigos</div>
+        <div class="apostila-desc">Interpretação de texto, literatura, gramática contextualizada e linguagem não verbal.</div>
+        <div class="apostila-tag">Vol. 1</div>
+      </div>
+      <div class="apostila-card">
+        <span class="apostila-icon">📐</span>
+        <div class="apostila-name">Matemática e Tecnologias</div>
+        <div class="apostila-desc">Questões por tema com resolução comentada e estratégia de abordagem para cada tipo.</div>
+        <div class="apostila-tag">Vol. 2</div>
+      </div>
+      <div class="apostila-card">
+        <span class="apostila-icon">🌍</span>
+        <div class="apostila-name">Ciências Humanas</div>
+        <div class="apostila-desc">História, Geografia, Filosofia e Sociologia — integradas ao contexto das questões do ENEM.</div>
+        <div class="apostila-tag">Vol. 3</div>
+      </div>
+      <div class="apostila-card">
+        <span class="apostila-icon">🔬</span>
+        <div class="apostila-name">Ciências da Natureza</div>
+        <div class="apostila-desc">Física, Química e Biologia com foco nas questões interdisciplinares do exame.</div>
+        <div class="apostila-tag">Vol. 4</div>
+      </div>
+      <div class="apostila-card">
+        <span class="apostila-icon">✍️</span>
+        <div class="apostila-name">Redação ENEM</div>
+        <div class="apostila-desc">As 5 competências destrinchadas com critérios de avaliação, erros comuns e exemplos comentados.</div>
+        <div class="apostila-tag">Vol. 5</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DENTRO DA APOSTILA -->
+  <section class="inside">
+    <div>
+      <div class="fade-up">
+        <p class="section-eyebrow">// Dentro de cada apostila</p>
+        <h2 class="section-title">Não é só questão.<br/>É análise com método.</h2>
+        <p class="section-sub">
+          Qualquer apostila traz questões. A apostila PRV traz questões com
+          a lógica de quem corrige — e isso muda completamente o que você aprende ao resolver.
+        </p>
+      </div>
+      <div class="inside-list fade-up">
+        <div class="inside-item">
+          <div class="inside-num">01</div>
+          <div class="inside-text">
+            <strong>Questões organizadas por tema</strong>
+            <span>Não por ano — por assunto. Você estuda blocos temáticos completos antes de avançar.</span>
+          </div>
+        </div>
+        <div class="inside-item">
+          <div class="inside-num">02</div>
+          <div class="inside-text">
+            <strong>Gabarito com análise técnica</strong>
+            <span>Cada alternativa errada é explicada. Você entende por que errou — não só qual é o certo.</span>
+          </div>
+        </div>
+        <div class="inside-item">
+          <div class="inside-num">03</div>
+          <div class="inside-text">
+            <strong>Marcação por competência do ENEM</strong>
+            <span>Cada questão tem sua competência identificada. Você vê onde está fraco — e foca nisso.</span>
+          </div>
+        </div>
+        <div class="inside-item">
+          <div class="inside-num">04</div>
+          <div class="inside-text">
+            <strong>Dicas PRV no gabarito</strong>
+            <span>Comentários curtos que antecipam armadilhas recorrentes e padrões de repetição do ENEM.</span>
+          </div>
+        </div>
+        <div class="inside-item">
+          <div class="inside-num">05</div>
+          <div class="inside-text">
+            <strong>Índice remissivo por tema</strong>
+            <span>Encontre rapidamente todas as questões de um assunto específico para revisão dirigida.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual book stack -->
+    <div class="inside-visual fade-up">
+      <div class="books-grid">
+        <div class="book-row row-2">
+          <div class="book-mini" style="background:#0F2035;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#C9922A;"></div>
+            <div class="bm-title">Linguagens</div>
+            <div class="bm-sub">Vol. 01 — PRV</div>
+          </div>
+          <div class="book-mini" style="background:#1A3A5C;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#E8B84B;"></div>
+            <div class="bm-title">Matemática</div>
+            <div class="bm-sub">Vol. 02 — PRV</div>
+          </div>
+        </div>
+        <div class="book-row row-3">
+          <div class="book-mini" style="background:#14291F;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#22C55E;"></div>
+            <div class="bm-title">C. Humanas</div>
+            <div class="bm-sub">Vol. 03</div>
+          </div>
+          <div class="book-mini" style="background:#2D1B4E;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#A78BFA;"></div>
+            <div class="bm-title">C. Natureza</div>
+            <div class="bm-sub">Vol. 04</div>
+          </div>
+          <div class="book-mini" style="background:#3B1A1A;">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#F87171;"></div>
+            <div class="bm-title">Redação</div>
+            <div class="bm-sub">Vol. 05</div>
+          </div>
+        </div>
+        <div class="book-row">
+          <div class="book-mini" style="background:#C9922A; min-height:70px; flex-direction:row; align-items:center; gap:1rem; padding: 1rem 1.5rem;">
+            <div style="font-family:var(--ff-head);font-size:1.4rem;font-weight:900;color:var(--ink);">PRV</div>
+            <div>
+              <div style="font-family:var(--ff-head);font-size:.78rem;font-weight:700;color:var(--ink);">Kit Completo</div>
+              <div style="font-family:var(--ff-mono);font-size:.6rem;color:rgba(10,14,20,.6);">5 volumes · Método PRV</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM É ── -->
+  <section class="forwhom">
+    <div class="fade-up">
+      <p class="section-eyebrow">// Para quem é</p>
+      <h2 class="section-title" style="color:var(--white);">Seja honesto<br/>consigo mesmo.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.4);">
+        As apostilas PRV funcionam para quem está disposto a estudar com método.
+        Não são para quem quer apenas ter o material — são para quem vai usar.
+      </p>
+    </div>
+
+    <div class="forwhom-lists fade-up">
+      <div class="fw-yes">
+        <div class="fw-group-title">✓ &nbsp;É para você se…</div>
+        <div class="fw-list">
+          <div class="fw-item"><span class="fw-icon">→</span>Vai fazer o ENEM e quer estudar com foco nos padrões reais da prova</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Prefere entender o porquê das respostas, não só decorar o gabarito</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Quer identificar suas áreas fracas com precisão e focar nelas</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Busca um material que vai além do conteúdo — ensina estratégia</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Quer estudar com autonomia, no seu ritmo, sem depender de aulas ao vivo</div>
+        </div>
+      </div>
+      <div class="fw-no">
+        <div class="fw-group-title">✕ &nbsp;Não é para você se…</div>
+        <div class="fw-list">
+          <div class="fw-item"><span class="fw-icon">→</span>Quer apenas acumular material sem compromisso de usar</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Espera resultado sem prática sistemática — método exige execução</div>
+          <div class="fw-item"><span class="fw-icon">→</span>Não vai fazer o ENEM nos próximos 12 meses</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="testimonials">
+    <div class="fade-up">
+      <p class="section-eyebrow">// Resultados reais</p>
+      <h2 class="section-title">Quem já estudou<br/>pelo Método PRV.</h2>
+    </div>
+
+    <div class="testi-grid fade-up">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Eu estudava redação há meses sem evolução. Quando entendi a lógica do corretor, minha nota passou de 640 para 860 em dois meses. O comentário do gabarito foi o diferencial."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ana Beatriz S.</div>
+            <div class="testi-role">Aprovada — ENEM 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O que mais me ajudou foi o índice por competência. Eu identifiquei que minha fraqueza era a Competência III e fui direto nela. Foco real, resultado real."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Matheus R.</div>
+            <div class="testi-role">ENEM 2024 — Nota 920 em Redação</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Comprei o kit completo esperando mais do mesmo. A diferença é que aqui você aprende a pensar como avaliador — e isso muda tudo na hora de responder e na hora de escrever."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div>
+            <div class="testi-name">Camila T.</div>
+            <div class="testi-role">Vestibulando — São Paulo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="fade-up">
+      <p class="section-eyebrow">// Dúvidas</p>
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <p class="section-sub">Ainda com dúvida? Fala com a gente pelo Instagram <strong>@prv.enem</strong></p>
+    </div>
+
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Como recebo as apostilas após a compra?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Imediatamente após a confirmação do pagamento, você recebe um e-mail com o link de download em PDF. Acesso permanente — sem prazo de expiração.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso comprar apenas uma apostila?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Sim. Você pode comprar uma apostila individual por R$ 29, um kit de 3 apostilas (sua escolha) por R$ 67, ou o Kit Completo com as 5 áreas por R$ 97. O kit completo é o melhor custo-benefício.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          As questões são de qual período do ENEM?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">As apostilas cobrem questões do ENEM de 2010 a 2024, organizadas por tema — não cronologicamente. Isso permite que você estude por assunto e veja a evolução dos padrões de cobrança ao longo dos anos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Qual a política de garantia?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Garantia total de 7 dias. Se por qualquer motivo você não ficar satisfeito com o material, basta entrar em contato que devolvemos 100% do valor pago — sem burocracia.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          As apostilas funcionam para concursos também?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">As apostilas são desenvolvidas especificamente para o ENEM, com foco nas 5 competências e nos padrões de cobrança do exame. Para concursos, recomendamos acompanhar nosso blog para conteúdo mais amplo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso imprimir as apostilas?
+          <span class="faq-arrow">+</span>
+        </button>
+        <div class="faq-a">Sim. O arquivo PDF é de uso pessoal e pode ser impresso para estudo. A apostila foi diagramada com isso em mente — leitura confortável tanto na tela quanto no papel.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <h2>Comece a estudar<br/>como quem <em>aprova.</em></h2>
+    <p>Kit Completo com as 5 áreas por R$ 97 — preço de lançamento, por tempo limitado.</p>
+    <button class="btn-buy" onclick="document.getElementById('comprar').scrollIntoView({behavior:'smooth'})">
+      Garantir meu kit agora →
+    </button>
+  </section>
+
+  <!-- FOOTER MINI -->
+  <div class="footer-mini">
+    <p>© 2026 PRV — Prepare. Redija. Vença.</p>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+      <a href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <script>
+    // Fade-up observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+    // Pricing option select
+    function selectOpt(el, id) {
+      document.querySelectorAll('.pricing-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    // Default select
+    document.querySelector('.pricing-opt').classList.add('selected');
+
+    // Buy button
+    function handleBuy() {
+      const selected = document.querySelector('.pricing-opt.selected .pricing-opt-label');
+      if (selected) alert('Redirecionando para o checkout: ' + selected.textContent + '\n\n(Integre aqui o link da Kiwify ou Hotmart)');
+    }
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>

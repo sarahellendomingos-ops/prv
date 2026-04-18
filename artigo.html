@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Como usar operadores argumentativos — Blog PRV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0A0E14; --navy: #0F2035; --gold: #C9922A; --gold-lt: #E8B84B;
+      --cream: #F5F0E8; --white: #FFFFFF; --gray: #6B7280; --light: #F9F7F3;
+      --border: #E2D9C8; --cat: #0D5C63; --cat-lt: #E8F8F5; --cat-border: #A2D9CE;
+      --ff-head: 'Playfair Display', Georgia, serif;
+      --ff-body: 'DM Sans', sans-serif;
+      --ff-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--light); color: var(--ink); overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(10,14,20,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,146,42,.15);
+    }
+    .nav-logo { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 900; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back { font-size: .82rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+    .nav-back:hover { color: var(--gold-lt); }
+    .nav-cta-sm { background: var(--gold); color: var(--ink); padding: .55rem 1.4rem; font-size: .82rem; font-weight: 700; text-decoration: none; letter-spacing: .04em; transition: background .2s; }
+    .nav-cta-sm:hover { background: var(--gold-lt); }
+
+    /* ARTICLE HERO */
+    .article-hero {
+      background: var(--ink); padding: 8rem 4rem 4rem;
+      border-bottom: 1px solid rgba(201,146,42,.1);
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: .5rem;
+      font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .1em;
+      color: rgba(255,255,255,.35); margin-bottom: 2rem;
+      text-decoration: none;
+    }
+    .breadcrumb a { color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb-sep { color: rgba(255,255,255,.2); }
+
+    .article-cat {
+      display: inline-block; font-family: var(--ff-mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      background: var(--cat-lt); color: var(--cat); border: 1px solid var(--cat-border);
+      padding: .3rem .75rem; margin-bottom: 1.5rem;
+    }
+
+    .article-hero h1 {
+      font-family: var(--ff-head); font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900; color: var(--white); line-height: 1.1;
+      letter-spacing: -.03em; margin-bottom: 1.25rem; max-width: 780px;
+    }
+
+    .article-intro {
+      font-size: 1.1rem; font-weight: 300; line-height: 1.8;
+      color: rgba(255,255,255,.5); max-width: 680px; margin-bottom: 2rem;
+    }
+
+    .article-meta {
+      display: flex; gap: 2rem; align-items: center;
+      font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .08em;
+      color: rgba(255,255,255,.3); padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .meta-tag { color: var(--gold); }
+
+    /* LAYOUT */
+    .article-layout {
+      display: grid; grid-template-columns: 1fr 280px; gap: 0;
+      max-width: 1200px; margin: 0 auto; align-items: start;
+    }
+
+    /* CONTENT */
+    .article-content {
+      padding: 4rem;
+      border-right: 1px solid var(--border);
+    }
+
+    /* TYPOGRAPHY */
+    .article-content h2 {
+      font-family: var(--ff-head); font-size: 1.65rem; font-weight: 700;
+      color: var(--ink); margin: 2.5rem 0 1rem; line-height: 1.25;
+    }
+    .article-content h3 {
+      font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700;
+      color: var(--ink); margin: 2rem 0 .75rem;
+    }
+    .article-content p {
+      font-size: .97rem; line-height: 1.85; color: #374151;
+      margin-bottom: 1.25rem;
+    }
+    .article-content strong { font-weight: 600; color: var(--ink); }
+
+    /* CALLOUTS */
+    .callout {
+      border-left: 3px solid; padding: 1.25rem 1.5rem;
+      margin: 2rem 0; border-radius: 0;
+    }
+    .callout-prv { border-color: var(--gold); background: #FFF8EC; }
+    .callout-prv .callout-label { color: var(--gold); }
+    .callout-warn { border-color: #F87171; background: #FFF5F5; }
+    .callout-warn .callout-label { color: #EF4444; }
+    .callout-ok { border-color: #34D399; background: #F0FDF4; }
+    .callout-ok .callout-label { color: #059669; }
+
+    .callout-label {
+      font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .12em;
+      text-transform: uppercase; font-weight: 600; margin-bottom: .5rem; display: block;
+    }
+    .callout p { margin: 0; font-size: .9rem; }
+
+    /* TABLE */
+    .op-table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: .88rem; }
+    .op-table th {
+      background: var(--navy); color: var(--white); padding: .85rem 1rem;
+      text-align: left; font-family: var(--ff-mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase; font-weight: 500;
+    }
+    .op-table td { padding: .85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+    .op-table tr:nth-child(even) td { background: var(--light); }
+    .op-table tr:hover td { background: var(--cream); }
+    .op-tag { font-family: var(--ff-mono); font-size: .75rem; font-weight: 600; background: var(--navy); color: var(--gold); padding: .2rem .55rem; display: inline-block; }
+
+    /* EXAMPLE BLOCKS */
+    .example-block { background: var(--white); border: 1px solid var(--border); margin: 1.5rem 0; }
+    .example-header { padding: .65rem 1.25rem; background: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+    .example-label { font-family: var(--ff-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+    .example-badge { font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .55rem; }
+    .badge-wrong { background: #FEE2E2; color: #991B1B; }
+    .badge-right { background: #D1FAE5; color: #065F46; }
+    .example-body { padding: 1.25rem; font-size: .9rem; line-height: 1.75; color: var(--ink); font-style: italic; }
+    .example-note { padding: .75rem 1.25rem; background: var(--light); font-size: .78rem; color: var(--gray); border-top: 1px solid var(--border); }
+
+    /* PRV METHOD BOX */
+    .prv-method {
+      background: var(--ink); padding: 2rem; margin: 2.5rem 0;
+      position: relative; overflow: hidden;
+    }
+    .prv-method::before {
+      content: 'PRV'; position: absolute; right: -1rem; top: 50%; transform: translateY(-50%);
+      font-family: var(--ff-head); font-size: 6rem; font-weight: 900;
+      color: rgba(201,146,42,.06); pointer-events: none; line-height: 1;
+    }
+    .prv-method-label { font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
+    .prv-method h3 { font-family: var(--ff-head); font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: .65rem; }
+    .prv-method p { font-size: .88rem; line-height: 1.75; color: rgba(255,255,255,.55); margin: 0; }
+
+    /* DIVIDER */
+    .article-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+    /* AUTHOR */
+    .article-author {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      background: var(--white); border: 1px solid var(--border); padding: 1.5rem; margin-top: 3rem;
+    }
+    .author-avatar {
+      width: 52px; height: 52px; background: var(--navy); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-family: var(--ff-head); font-size: 1.3rem; font-weight: 700; color: var(--gold);
+    }
+    .author-name { font-weight: 600; font-size: .9rem; color: var(--ink); margin-bottom: .2rem; }
+    .author-role { font-size: .78rem; color: var(--gray); margin-bottom: .5rem; }
+    .author-bio { font-size: .82rem; line-height: 1.6; color: var(--gray); }
+
+    /* SIDEBAR */
+    .article-sidebar { padding: 3rem 2rem; position: sticky; top: 80px; }
+
+    .sidebar-block { margin-bottom: 2.5rem; }
+    .sidebar-label { font-family: var(--ff-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border); }
+
+    /* TOC */
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .toc-list a { font-size: .83rem; color: var(--gray); text-decoration: none; line-height: 1.4; transition: color .2s; display: block; padding-left: .5rem; border-left: 2px solid transparent; }
+    .toc-list a:hover, .toc-list a.active { color: var(--cat); border-left-color: var(--cat); }
+
+    /* SIDEBAR PRODUCT CARD */
+    .sidebar-product {
+      background: var(--navy); padding: 1.5rem; position: relative;
+    }
+    .sidebar-product::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+    .sidebar-product-label { font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .65rem; }
+    .sidebar-product h4 { font-family: var(--ff-head); font-size: .95rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; line-height: 1.3; }
+    .sidebar-product p { font-size: .78rem; color: rgba(255,255,255,.45); line-height: 1.6; margin-bottom: 1rem; }
+    .sidebar-product a { display: block; background: var(--gold); color: var(--ink); text-align: center; padding: .7rem; font-size: .8rem; font-weight: 700; text-decoration: none; letter-spacing: .04em; transition: background .2s; }
+    .sidebar-product a:hover { background: var(--gold-lt); }
+
+    /* RELATED */
+    .related-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+    .related-item { background: var(--white); padding: 1rem; text-decoration: none; color: inherit; display: block; transition: background .2s; }
+    .related-item:hover { background: var(--cream); }
+    .related-cat { font-family: var(--ff-mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cat); margin-bottom: .35rem; }
+    .related-title { font-size: .82rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+
+    /* BOTTOM NAV */
+    .article-nav {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      background: var(--border); border-top: 1px solid var(--border);
+    }
+    .article-nav-item {
+      background: var(--white); padding: 1.75rem 2rem; text-decoration: none; color: inherit;
+      transition: background .2s; display: flex; flex-direction: column; gap: .4rem;
+    }
+    .article-nav-item:hover { background: var(--cream); }
+    .article-nav-item.next { text-align: right; }
+    .nav-dir { font-family: var(--ff-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); }
+    .nav-title { font-family: var(--ff-head); font-size: 1rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+
+    /* FOOTER */
+    .footer-mini { background: var(--ink); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,146,42,.1); }
+    .footer-mini p { font-size: .78rem; color: rgba(255,255,255,.25); }
+    .footer-mini a { font-size: .78rem; color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-mini a:hover { color: var(--gold); }
+
+    /* PROGRESS BAR */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 200; transition: width .1s linear; width: 0%; }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .article-hero { padding: 7rem 1.5rem 3rem; }
+      .article-layout { grid-template-columns: 1fr; }
+      .article-content { padding: 2.5rem 1.5rem; border-right: none; }
+      .article-sidebar { display: none; }
+      .article-nav { grid-template-columns: 1fr; }
+      .footer-mini { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progress"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">PR<span>V</span></a>
+    <a href="blog.html" class="nav-back">← Blog</a>
+    <a href="newsletter.html" class="nav-cta-sm">Assinar newsletter</a>
+  </nav>
+
+  <!-- ARTICLE HERO -->
+  <section class="article-hero">
+    <div class="breadcrumb">
+      <a href="index.html">PRV</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="blog.html">Blog</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Competência III</span>
+    </div>
+    <span class="article-cat">Competência III — Argumentação</span>
+    <h1>Como usar operadores argumentativos para não perder pontos na coerência</h1>
+    <p class="article-intro">
+      A maioria dos alunos conecta ideias com "porém" e "entretanto" sem saber o que cada um realmente faz no argumento. Essa confusão derruba pontos na Competência III — e a correção é simples quando você entende a lógica por trás de cada operador.
+    </p>
+    <div class="article-meta">
+      <span>8 min de leitura</span>
+      <span class="meta-tag">Competência III</span>
+      <span class="meta-tag">Método PRV</span>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <div class="article-layout">
+
+    <!-- CONTENT -->
+    <article class="article-content" id="article">
+
+      <h2 id="problema">O problema que ninguém explica</h2>
+
+      <p>O corretor do ENEM avalia a Competência III com base em um critério claro: sua redação usa mecanismos linguísticos para <strong>construir argumentos</strong>, não apenas para encadear frases. E o principal mecanismo dessa competência são os operadores argumentativos.</p>
+
+      <p>O problema é que a maioria dos alunos aprende os operadores como sinônimos intercambiáveis. "Porém", "contudo", "entretanto", "todavia" — tudo parece a mesma coisa. E não é.</p>
+
+      <div class="callout callout-prv">
+        <span class="callout-label">// Definição PRV</span>
+        <p><strong>Operador argumentativo</strong> é uma palavra ou expressão que indica qual relação lógica existe entre duas ideias. Ele não conecta frases — ele determina a direção do argumento.</p>
+      </div>
+
+      <h2 id="tipos">Os 4 grupos de operadores que caem no ENEM</h2>
+
+      <p>Para fins práticos da redação do ENEM, os operadores se dividem em quatro grupos com funções distintas. Dominar essa distinção é o que separa um texto de 160 pontos de um texto de 200 pontos na Competência III.</p>
+
+      <table class="op-table">
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Operadores</th>
+            <th>Função</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="op-tag">OPOSIÇÃO</span></td>
+            <td>mas, porém, contudo, todavia, entretanto, no entanto</td>
+            <td>Introduz uma ideia que <strong>contraria</strong> ou limita a ideia anterior. A segunda parte tem peso argumentativo maior.</td>
+          </tr>
+          <tr>
+            <td><span class="op-tag">ADIÇÃO</span></td>
+            <td>além disso, ademais, também, ainda, não só... mas também</td>
+            <td>Acrescenta informação na <strong>mesma direção</strong> argumentativa. Reforça ou amplia o argumento.</td>
+          </tr>
+          <tr>
+            <td><span class="op-tag">CAUSA/CONSEQUÊNCIA</span></td>
+            <td>portanto, logo, assim, por isso, consequentemente, dessa forma</td>
+            <td>Indica que a ideia seguinte é <strong>resultado</strong> do que foi dito antes. Usada na conclusão do parágrafo.</td>
+          </tr>
+          <tr>
+            <td><span class="op-tag">EXPLICAÇÃO</span></td>
+            <td>pois, porque, já que, uma vez que, visto que</td>
+            <td>Indica que a segunda ideia <strong>explica ou justifica</strong> a primeira. Usada para fundamentar afirmações.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="erro-classico">O erro clássico — e por que derruba nota</h2>
+
+      <p>O erro mais comum é usar operadores de oposição onde a relação lógica é de adição — ou vice-versa. Veja o exemplo abaixo:</p>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">Exemplo</span>
+          <span class="example-badge badge-wrong">❌ Incorreto</span>
+        </div>
+        <div class="example-body">"A violência doméstica é um problema estrutural no Brasil. Entretanto, dados do IBGE mostram que mais de 4 milhões de mulheres foram vítimas em 2022."</div>
+        <div class="example-note">Problema: "Entretanto" indica oposição, mas os dados reforçam a ideia anterior — não a contradizem. O operador correto seria "além disso" ou "ademais".</div>
+      </div>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">Exemplo</span>
+          <span class="example-badge badge-right">✓ Correto</span>
+        </div>
+        <div class="example-body">"A violência doméstica é um problema estrutural no Brasil. Além disso, dados do IBGE revelam que mais de 4 milhões de mulheres foram vítimas em 2022, evidenciando a dimensão do fenômeno."</div>
+        <div class="example-note">O operador "além disso" adiciona informação na mesma direção argumentativa — o dado reforça a afirmação inicial, como deveria.</div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-label">// Atenção</span>
+        <p>O corretor não apenas conta o número de conectivos — ele verifica se a relação lógica que o operador indica é coerente com o conteúdo das frases. Usar "mas" quando a relação é de causa é um erro de argumentação, não apenas de gramática.</p>
+      </div>
+
+      <h2 id="oposicao">Como usar operadores de oposição corretamente</h2>
+
+      <p>Os operadores de oposição são os mais mal usados — e os mais poderosos quando aplicados certo. A regra é simples: use-os quando a segunda ideia <strong>contradiz, limita ou surpreende</strong> a primeira.</p>
+
+      <h3>A diferença entre "mas", "porém" e "contudo"</h3>
+
+      <p>Esses três operadores têm a mesma função básica — oposição — mas diferem em registro. <strong>"Mas"</strong> é coloquial e aparece com frequência em textos menos formais. <strong>"Porém"</strong> e <strong>"contudo"</strong> têm registro mais elevado e são adequados para a dissertação do ENEM. Na prática, os três indicam que o que vem depois tem peso argumentativo maior do que o que veio antes.</p>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">Uso correto de operador de oposição</span>
+          <span class="example-badge badge-right">✓ Correto</span>
+        </div>
+        <div class="example-body">"O Brasil avançou nas políticas de inclusão digital nos últimos anos. Contudo, a desigualdade de acesso entre regiões urbanas e rurais permanece um obstáculo estrutural para a universalização do direito à informação."</div>
+        <div class="example-note">Correto: o segundo período contradiz e limita o primeiro. O operador "contudo" sinaliza que a ideia seguinte é mais relevante para o argumento.</div>
+      </div>
+
+      <div class="prv-method">
+        <div class="prv-method-label">// Regra PRV</div>
+        <h3>Teste do "mas" antes de usar qualquer operador de oposição</h3>
+        <p>Antes de usar "contudo", "porém" ou "entretanto", substitua mentalmente pelo "mas" coloquial. Se a frase fizer sentido com "mas" — a ideia seguinte realmente contradiz ou surpreende a anterior —, o operador de oposição está correto. Se não fizer, você está no grupo errado.</p>
+      </div>
+
+      <h2 id="conclusao-paragrafo">O operador de conclusão: como fechar cada parágrafo</h2>
+
+      <p>Todo parágrafo de desenvolvimento precisa de uma frase de fechamento que sintetize a relação entre o argumento e a tese central. Esse é o lugar dos operadores de conclusão: "portanto", "logo", "assim", "dessa forma", "consequentemente".</p>
+
+      <p>O erro comum aqui é usar o operador de conclusão sem que a conclusão seja, de fato, uma consequência lógica do que foi dito. Se o parágrafo não construiu a cadeia argumentativa corretamente, o "portanto" no final soa arbitrário — e o corretor percebe isso.</p>
+
+      <div class="example-block">
+        <div class="example-header">
+          <span class="example-label">Estrutura de parágrafo com operadores encadeados</span>
+          <span class="example-badge badge-right">✓ Modelo PRV</span>
+        </div>
+        <div class="example-body">
+          "A falta de saneamento básico compromete diretamente a saúde das populações vulneráveis, <strong>visto que</strong> a ausência de tratamento de água e esgoto favorece a proliferação de doenças de veiculação hídrica. <strong>Além disso</strong>, segundo o Instituto Trata Brasil, mais de 35 milhões de brasileiros não têm acesso à água tratada, revelando a dimensão estrutural do problema. <strong>Portanto</strong>, a omissão do Estado nessa área configura uma violação sistemática do direito à saúde, consagrado na Constituição Federal de 1988."
+        </div>
+        <div class="example-note">Observe o encadeamento: "visto que" (explicação) → "além disso" (adição na mesma direção) → "portanto" (conclusão lógica). Três grupos diferentes de operadores construindo um argumento único.</div>
+      </div>
+
+      <hr class="article-divider" />
+
+      <h2 id="checklist">Checklist PRV antes de entregar a redação</h2>
+
+      <div class="callout callout-ok">
+        <span class="callout-label">// Checklist de revisão — Competência III</span>
+        <p>
+          ✓ &nbsp;Cada parágrafo tem pelo menos um operador argumentativo<br/>
+          ✓ &nbsp;Os operadores de oposição introduzem ideias que realmente contradizem<br/>
+          ✓ &nbsp;Os operadores de adição introduzem ideias na mesma direção argumentativa<br/>
+          ✓ &nbsp;Cada parágrafo de desenvolvimento termina com operador de conclusão<br/>
+          ✓ &nbsp;Os operadores de explicação justificam afirmações, não repetem<br/>
+          ✓ &nbsp;Não há dois operadores do mesmo grupo em sequência sem conteúdo entre eles
+        </p>
+      </div>
+
+      <!-- AUTHOR -->
+      <div class="article-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">PRV — Prepare. Redija. Vença.</div>
+          <div class="author-role">Método de Redação para o ENEM</div>
+          <div class="author-bio">Conteúdo baseado no Método PRV — desenvolvido com formação jurídica aplicada à argumentação dissertativa. Cada artigo ensina um elemento técnico concreto para usar na próxima redação.</div>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="article-sidebar">
+
+      <div class="sidebar-block">
+        <div class="sidebar-label">Neste artigo</div>
+        <ul class="toc-list" id="toc">
+          <li><a href="#problema">O problema que ninguém explica</a></li>
+          <li><a href="#tipos">Os 4 grupos de operadores</a></li>
+          <li><a href="#erro-classico">O erro clássico</a></li>
+          <li><a href="#oposicao">Operadores de oposição</a></li>
+          <li><a href="#conclusao-paragrafo">O operador de conclusão</a></li>
+          <li><a href="#checklist">Checklist PRV</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-product">
+          <div class="sidebar-product-label">// Newsletter PRV</div>
+          <h4>Receba um repertório pronto toda semana</h4>
+          <p>Contexto, argumento pronto e os temas do ENEM onde ele encaixa — direto no seu e-mail toda segunda-feira.</p>
+          <a href="newsletter.html">Assinar por R$ 19/mês →</a>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-label">Artigos relacionados</div>
+        <div class="related-list">
+          <a href="artigo.html" class="related-item">
+            <div class="related-cat">Repertório</div>
+            <div class="related-title">Repertório produtivo vs. decorativo: o que o corretor distingue</div>
+          </a>
+          <a href="artigo.html" class="related-item">
+            <div class="related-cat">Competência V</div>
+            <div class="related-title">Os 4 elementos da proposta de intervenção</div>
+          </a>
+          <a href="artigo.html" class="related-item">
+            <div class="related-cat">Estratégia de Prova</div>
+            <div class="related-title">Como distribuir o tempo na redação do ENEM</div>
+          </a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ARTICLE NAV -->
+  <div class="article-nav">
+    <a href="artigo.html" class="article-nav-item prev">
+      <span class="nav-dir">← Artigo anterior</span>
+      <span class="nav-title">Como ler a proposta do ENEM sem fugir do tema</span>
+    </a>
+    <a href="artigo.html" class="article-nav-item next">
+      <span class="nav-dir">Próximo artigo →</span>
+      <span class="nav-title">Repertório produtivo vs. decorativo: o que o corretor distingue</span>
+    </a>
+  </div>
+
+  <div class="footer-mini">
+    <p>© 2026 PRV — Prepare. Redija. Vença.</p>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="blog.html">← Blog</a>
+      <a href="apostilas.html">Apostilas</a>
+      <a href="newsletter.html">Newsletter</a>
+    </div>
+  </div>
+
+  <script>
+    // Progress bar
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight);
+      document.getElementById('progress').style.width = (scrolled * 100) + '%';
+    });
+
+    // Active TOC
+    const headings = document.querySelectorAll('article h2[id]');
+    const tocLinks = document.querySelectorAll('#toc a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`#toc a[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    headings.forEach(h => observer.observe(h));
+  </script>
+</body>
+</html>

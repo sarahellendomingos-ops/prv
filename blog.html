@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — PRV Método de Redação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0A0E14; --navy: #0F2035; --gold: #C9922A; --gold-lt: #E8B84B;
+      --cream: #F5F0E8; --white: #FFFFFF; --gray: #6B7280; --light: #F9F7F3;
+      --border: #E2D9C8;
+      --c1: #1A5276; --c2: #6D2E46; --c3: #0D5C63; --c4: #4A1942;
+      --c5: #7D3C0A; --rep: #14532D; --est: #1E3A5F; --met: #C9922A;
+      --ff-head: 'Playfair Display', Georgia, serif;
+      --ff-body: 'DM Sans', sans-serif;
+      --ff-mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); background: var(--light); color: var(--ink); overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.35;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(10,14,20,0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,146,42,0.15);
+    }
+    .nav-logo { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 900; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-back { font-size: .82rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+    .nav-back:hover { color: var(--gold-lt); }
+    .nav-cta-sm { background: var(--gold); color: var(--ink); padding: .55rem 1.4rem; font-size: .82rem; font-weight: 700; text-decoration: none; letter-spacing: .04em; transition: background .2s; }
+    .nav-cta-sm:hover { background: var(--gold-lt); }
+
+    /* HERO */
+    .hero {
+      background: var(--ink); padding: 8rem 4rem 4rem;
+      border-bottom: 1px solid rgba(201,146,42,.12);
+    }
+    .hero-eyebrow { font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .hero h1 { font-family: var(--ff-head); font-size: clamp(2.5rem,5vw,4.5rem); font-weight: 900; color: var(--white); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 1rem; }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,.45); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; }
+
+    /* CATEGORY FILTERS */
+    .filters {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      padding: .45rem 1rem; border: 1px solid rgba(255,255,255,.15); background: none;
+      color: rgba(255,255,255,.45); cursor: pointer; transition: all .2s;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: var(--gold-lt); }
+    .filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+
+    /* FEATURED POST */
+    .featured {
+      padding: 4rem;
+      background: var(--cream);
+      border-bottom: 2px solid var(--border);
+    }
+    .featured-label { font-family: var(--ff-mono); font-size: .68rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+    .featured-card {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      background: var(--white); text-decoration: none; color: inherit;
+      transition: box-shadow .25s;
+    }
+    .featured-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+    .featured-visual {
+      background: var(--navy); min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .featured-visual-text {
+      font-family: var(--ff-head); font-size: 7rem; font-weight: 900;
+      color: rgba(201,146,42,.12); position: absolute;
+      line-height: 1; letter-spacing: -.05em;
+    }
+    .featured-visual-cat {
+      position: relative; z-index: 1;
+      background: var(--gold); color: var(--ink);
+      font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .12em;
+      text-transform: uppercase; padding: .4rem 1rem; font-weight: 600;
+    }
+    .featured-content { padding: 2.5rem 2.5rem 2.5rem 0; display: flex; flex-direction: column; justify-content: center; }
+    .article-cat {
+      display: inline-block; font-family: var(--ff-mono); font-size: .65rem;
+      letter-spacing: .1em; text-transform: uppercase; padding: .3rem .75rem;
+      margin-bottom: 1.25rem; font-weight: 500;
+    }
+    .featured-title { font-family: var(--ff-head); font-size: 1.9rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 1rem; }
+    .featured-excerpt { font-size: .92rem; line-height: 1.8; color: var(--gray); margin-bottom: 1.5rem; }
+    .article-meta { display: flex; gap: 1.5rem; align-items: center; }
+    .meta-item { font-family: var(--ff-mono); font-size: .65rem; letter-spacing: .08em; color: var(--gray); }
+    .read-link { margin-top: auto; font-size: .85rem; font-weight: 600; color: var(--gold); letter-spacing: .04em; }
+
+    /* GRID */
+    .blog-section { padding: 4rem; background: var(--light); }
+    .blog-section-title { font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gray); margin-bottom: 2rem; }
+
+    .posts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: var(--border);
+    }
+    .post-card {
+      background: var(--white); text-decoration: none; color: inherit;
+      display: flex; flex-direction: column;
+      transition: background .2s;
+    }
+    .post-card:hover { background: var(--cream); }
+    .post-card[style*="display:none"] { display: none !important; }
+
+    .post-visual {
+      height: 140px; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .post-visual-num {
+      font-family: var(--ff-head); font-size: 5rem; font-weight: 900;
+      color: rgba(255,255,255,.08); line-height: 1;
+    }
+    .post-visual-label {
+      position: absolute; bottom: 1rem; left: 1.25rem;
+      font-family: var(--ff-mono); font-size: .6rem; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.6);
+    }
+
+    .post-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
+    .post-title { font-family: var(--ff-head); font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: .65rem; }
+    .post-excerpt { font-size: .82rem; line-height: 1.7; color: var(--gray); flex: 1; margin-bottom: 1.25rem; }
+    .post-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .post-read { font-size: .78rem; font-weight: 600; color: var(--gold); }
+    .post-time { font-family: var(--ff-mono); font-size: .62rem; color: var(--gray); }
+
+    /* NEWSLETTER CTA */
+    .blog-cta {
+      background: var(--navy); padding: 4rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+      border-top: 1px solid rgba(201,146,42,.15);
+    }
+    .blog-cta h2 { font-family: var(--ff-head); font-size: 1.75rem; font-weight: 900; color: var(--white); margin-bottom: .5rem; }
+    .blog-cta p { font-size: .9rem; color: rgba(255,255,255,.4); }
+    .cta-form { display: flex; min-width: 360px; }
+    .cta-form input { flex: 1; padding: .9rem 1.1rem; border: none; background: rgba(255,255,255,.07); color: var(--white); font-family: var(--ff-body); font-size: .88rem; outline: none; border: 1px solid rgba(255,255,255,.1); }
+    .cta-form input::placeholder { color: rgba(255,255,255,.25); }
+    .cta-form button { padding: .9rem 1.5rem; background: var(--gold); color: var(--ink); border: none; font-family: var(--ff-body); font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s; white-space: nowrap; }
+    .cta-form button:hover { background: var(--gold-lt); }
+
+    /* FOOTER */
+    .footer-mini { background: var(--ink); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,146,42,.1); }
+    .footer-mini p { font-size: .78rem; color: rgba(255,255,255,.25); }
+    .footer-mini a { font-size: .78rem; color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-mini a:hover { color: var(--gold); }
+
+    /* CATEGORY COLORS */
+    .cat-c1 { background: #EBF5FB; color: var(--c1); border: 1px solid #AED6F1; }
+    .cat-c2 { background: #F9EBF8; color: var(--c2); border: 1px solid #D7BDE2; }
+    .cat-c3 { background: #E8F8F5; color: var(--c3); border: 1px solid #A2D9CE; }
+    .cat-c4 { background: #F5EEF8; color: var(--c4); border: 1px solid #C9B1D1; }
+    .cat-c5 { background: #FEF5E7; color: var(--c5); border: 1px solid #F0B27A; }
+    .cat-rep { background: #EAFAF1; color: var(--rep); border: 1px solid #A9DFBF; }
+    .cat-est { background: #EAF2FB; color: var(--est); border: 1px solid #AED6F1; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .featured { padding: 2.5rem 1.5rem; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-content { padding: 1.5rem; }
+      .blog-section { padding: 2.5rem 1.5rem; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .blog-cta { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+      .cta-form { min-width: auto; }
+      .footer-mini { padding: 1.5rem; flex-direction: column; gap: .5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">PR<span>V</span></a>
+    <a href="index.html" class="nav-back">← Voltar ao site</a>
+    <a href="newsletter.html" class="nav-cta-sm">Assinar newsletter</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">// Blog PRV</div>
+    <h1>Técnica que você<br/>aplica <em>agora.</em></h1>
+    <p class="hero-sub">Conteúdo gratuito baseado no Método PRV. Sem teoria vaga — cada artigo ensina algo que entra na sua próxima redação.</p>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" onclick="filterPosts('all', this)">Todos</button>
+      <button class="filter-btn" onclick="filterPosts('c1', this)" style="--hover:#AED6F1">Competência I</button>
+      <button class="filter-btn" onclick="filterPosts('c2', this)">Competência II</button>
+      <button class="filter-btn" onclick="filterPosts('c3', this)">Competência III</button>
+      <button class="filter-btn" onclick="filterPosts('c4', this)">Competência IV</button>
+      <button class="filter-btn" onclick="filterPosts('c5', this)">Competência V</button>
+      <button class="filter-btn" onclick="filterPosts('rep', this)">Repertório</button>
+      <button class="filter-btn" onclick="filterPosts('est', this)">Estratégia de Prova</button>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured">
+    <div class="featured-label">// Artigo em destaque</div>
+    <a href="artigo.html" class="featured-card">
+      <div class="featured-visual" style="background:#0D5C63;">
+        <div class="featured-visual-text">III</div>
+        <div class="featured-visual-cat">Competência III</div>
+      </div>
+      <div class="featured-content">
+        <span class="article-cat cat-c3">Competência III — Argumentação</span>
+        <div class="featured-title">Como usar operadores argumentativos para não perder pontos na coerência</div>
+        <div class="featured-excerpt">A maioria dos alunos conecta ideias com "porém" e "entretanto" sem saber o que cada um realmente faz no argumento. Essa confusão derruba pontos na Competência III — e a correção é simples quando você entende a lógica por trás de cada operador.</div>
+        <div class="article-meta">
+          <span class="meta-item">8 min de leitura</span>
+          <span class="meta-item">Método PRV</span>
+        </div>
+        <div class="read-link" style="margin-top:1.25rem;">Ler artigo completo →</div>
+      </div>
+    </a>
+  </section>
+
+  <!-- POSTS GRID -->
+  <section class="blog-section">
+    <div class="blog-section-title">// Todos os artigos</div>
+    <div class="posts-grid" id="posts-grid">
+
+      <!-- C3 -->
+      <a href="artigo.html" class="post-card" data-cat="c3">
+        <div class="post-visual" style="background:#0D5C63;">
+          <div class="post-visual-num">III</div>
+          <div class="post-visual-label">Competência III</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-c3">Competência III</span>
+          <div class="post-title">Como usar operadores argumentativos sem perder coerência</div>
+          <div class="post-excerpt">A diferença técnica entre "porém", "contudo" e "entretanto" — e por que usar o errado derruba sua nota.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">8 min</span></div>
+        </div>
+      </a>
+
+      <!-- REP -->
+      <a href="artigo.html" class="post-card" data-cat="rep">
+        <div class="post-visual" style="background:#14532D;">
+          <div class="post-visual-num">R</div>
+          <div class="post-visual-label">Repertório</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-rep">Repertório</span>
+          <div class="post-title">Repertório produtivo vs. decorativo: o que o corretor distingue</div>
+          <div class="post-excerpt">Citar Foucault não garante ponto. Citar Foucault com função argumentativa clara, sim. Entenda o critério.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">6 min</span></div>
+        </div>
+      </a>
+
+      <!-- C5 -->
+      <a href="artigo.html" class="post-card" data-cat="c5">
+        <div class="post-visual" style="background:#7D3C0A;">
+          <div class="post-visual-num">V</div>
+          <div class="post-visual-label">Competência V</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-c5">Competência V</span>
+          <div class="post-title">Os 4 elementos da proposta de intervenção e por que 90% erra pelo menos um</div>
+          <div class="post-excerpt">Ação, agente, modo e efeito — estrutura conhecida, aplicação rara. Como garantir os 200 pontos da Comp. V.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">7 min</span></div>
+        </div>
+      </a>
+
+      <!-- C1 -->
+      <a href="artigo.html" class="post-card" data-cat="c1">
+        <div class="post-visual" style="background:#1A5276;">
+          <div class="post-visual-num">I</div>
+          <div class="post-visual-label">Competência I</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-c1">Competência I</span>
+          <div class="post-title">Os erros de língua portuguesa que mais derrubam nota no ENEM — e como evitá-los</div>
+          <div class="post-excerpt">Regência, concordância e pontuação incorreta: os três vilões da Competência I e como o corretor os identifica.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">9 min</span></div>
+        </div>
+      </a>
+
+      <!-- EST -->
+      <a href="artigo.html" class="post-card" data-cat="est">
+        <div class="post-visual" style="background:#1E3A5F;">
+          <div class="post-visual-num">E</div>
+          <div class="post-visual-label">Estratégia de Prova</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-est">Estratégia de Prova</span>
+          <div class="post-title">Quanto tempo gastar na redação do ENEM? A distribuição ideal dos 30 minutos</div>
+          <div class="post-excerpt">Planejamento, escrita e revisão — a divisão do tempo que maximiza nota sem sacrificar qualidade.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">5 min</span></div>
+        </div>
+      </a>
+
+      <!-- C4 -->
+      <a href="artigo.html" class="post-card" data-cat="c4">
+        <div class="post-visual" style="background:#4A1942;">
+          <div class="post-visual-num">IV</div>
+          <div class="post-visual-label">Competência IV</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-c4">Competência IV</span>
+          <div class="post-title">Coesão na prática: como construir parágrafos que se conectam sem repetir palavras</div>
+          <div class="post-excerpt">Referenciação, substituição lexical e elipse — as três ferramentas de coesão que o corretor espera ver na Comp. IV.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">7 min</span></div>
+        </div>
+      </a>
+
+      <!-- C2 -->
+      <a href="artigo.html" class="post-card" data-cat="c2">
+        <div class="post-visual" style="background:#6D2E46;">
+          <div class="post-visual-num">II</div>
+          <div class="post-visual-label">Competência II</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-c2">Competência II</span>
+          <div class="post-title">Como ler a proposta do ENEM sem fugir do tema — a leitura técnica que poucos fazem</div>
+          <div class="post-excerpt">Textos motivadores não são enfeite — são instruções. Veja como extrair o tema central com precisão antes de escrever.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">6 min</span></div>
+        </div>
+      </a>
+
+      <!-- REP 2 -->
+      <a href="artigo.html" class="post-card" data-cat="rep">
+        <div class="post-visual" style="background:#14532D;">
+          <div class="post-visual-num">R</div>
+          <div class="post-visual-label">Repertório</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-rep">Repertório</span>
+          <div class="post-title">5 repertórios filosóficos que encaixam em quase qualquer tema do ENEM</div>
+          <div class="post-excerpt">Foucault, Arendt, Bauman, Bourdieu e Rousseau — com a função argumentativa exata de cada um e como aplicar.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">10 min</span></div>
+        </div>
+      </a>
+
+      <!-- EST 2 -->
+      <a href="artigo.html" class="post-card" data-cat="est">
+        <div class="post-visual" style="background:#1E3A5F;">
+          <div class="post-visual-num">E</div>
+          <div class="post-visual-label">Estratégia de Prova</div>
+        </div>
+        <div class="post-body">
+          <span class="article-cat cat-est">Estratégia de Prova</span>
+          <div class="post-title">Como planejar a redação em 5 minutos antes de escrever — o rascunho mental do Método PRV</div>
+          <div class="post-excerpt">O planejamento anterior à escrita é o que separa redações de 800+ das de 600. Veja a técnica exata.</div>
+          <div class="post-footer"><span class="post-read">Ler →</span><span class="post-time">6 min</span></div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty-state" style="display:none; text-align:center; padding:4rem 0; color:var(--gray);">
+      <div style="font-size:2.5rem;margin-bottom:1rem;">📭</div>
+      <div style="font-family:var(--ff-head);font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;">Nenhum artigo nessa categoria ainda</div>
+      <div style="font-size:.88rem;">Novos conteúdos chegam toda semana. Assine a newsletter para ser avisado.</div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER CTA -->
+  <div class="blog-cta">
+    <div>
+      <h2>Receba conteúdo novo toda semana.</h2>
+      <p>Assine a Newsletter PRV e receba também um repertório completo pronto para usar na redação.</p>
+    </div>
+    <form class="cta-form" onsubmit="handleSub(event)">
+      <input type="email" placeholder="seu@email.com" required />
+      <button type="submit">Assinar grátis</button>
+    </form>
+  </div>
+
+  <div class="footer-mini">
+    <p>© 2026 PRV — Prepare. Redija. Vença.</p>
+    <div style="display:flex;gap:1.5rem;">
+      <a href="apostilas.html">Apostilas</a>
+      <a href="newsletter.html">Newsletter</a>
+      <a href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <script>
+    function filterPosts(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cards = document.querySelectorAll('.post-card');
+      let visible = 0;
+      cards.forEach(c => {
+        const show = cat === 'all' || c.dataset.cat === cat;
+        c.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      document.getElementById('empty-state').style.display = visible === 0 ? 'block' : 'none';
+      // rebuild grid gap
+      const grid = document.getElementById('posts-grid');
+      grid.style.display = visible === 0 ? 'none' : 'grid';
+    }
+
+    function handleSub(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = '✓ Enviado!';
+      setTimeout(() => { btn.textContent = 'Assinar grátis'; e.target.reset(); }, 3000);
+    }
+  </script>
+</body>
+</html>
